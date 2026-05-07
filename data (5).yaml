@@ -1,0 +1,12 @@
+path: /kaggle/working/tennis-racket-3-seg
+train: images/train
+val: images/val
+names:
+  0: Racket
+  1: ball
+  2: object
+  3: overlap
+  4: racket
+  5: tennis ball
+  6: tennis racket
+test: images/test
