@@ -1,5 +1,6 @@
 import argparse
 import os
+import json
 from tqdm import tqdm
 from config_loader import load_config
 from video_reader import VideoStreamReader
@@ -97,9 +98,29 @@ def main():
     exporter.export_csv("layer2_scores.csv", windows, csv_fields) # We can reuse timeline for scores since they are combined
 
     exporter.export_json("layer1_segments.json", l1_segments)
+
     exporter.export_json("layer2_candidate_segments_conservative.json", l2_candidates_conservative)
     exporter.export_json("layer2_candidate_segments_medium.json", l2_candidates_medium)
     exporter.export_json("layer2_candidate_segments_aggressive.json", l2_candidates_aggressive)
+
+    # Export video metadata
+
+    # Export video metadata
+    exporter.export_json("video_metadata.json", metadata)
+
+    # Generate summary_report.md
+    summary_path = os.path.join(output_dir, "summary_report.md")
+    with open(summary_path, "w") as f:
+        f.write("# Layer 1 and Layer 2 Summary Report\n\n")
+        f.write(f"**Video Metadata:** {metadata}\n\n")
+        f.write(f"**Total Timeline Windows:** {len(windows)}\n")
+        f.write(f"**Total Layer 1 Segments:** {len(l1_segments)}\n")
+        f.write(f"**Conservative Layer 2 Segments:** {len(l2_candidates_conservative)}\n")
+        f.write(f"**Medium Layer 2 Segments:** {len(l2_candidates_medium)}\n")
+        f.write(f"**Aggressive Layer 2 Segments:** {len(l2_candidates_aggressive)}\n\n")
+        f.write("Processing completed successfully.\n")
+
+
 
     visualizer.plot_scores(windows, "activity_score_plot.png")
 

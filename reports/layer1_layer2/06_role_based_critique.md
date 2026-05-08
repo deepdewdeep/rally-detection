@@ -77,3 +77,9 @@
 - **Failure Mode**: Users trust the system too much.
 - **Mitigation**: Name the default output "conservative". Clearly label the others "candidate" and document that they are for comparison only.
 - **Acceptable**: Yes.
+
+## 14. Senior Jupyter Notebook Expert
+- **Concern**: The notebook is not valid JSON, or cells are not ordered to run independently causing execution crashes in a fresh Colab session.
+- **Failure Mode**: The file `layer1_layer2_colab_runner.ipynb` cannot be opened or parsed by Jupyter/Colab.
+- **Mitigation**: Syntactically validate the JSON structure of the `.ipynb` file and test programmatic loading using standard JSON parsers or `nbformat` to verify it is fully runnable.
+- **Acceptable**: Yes.
