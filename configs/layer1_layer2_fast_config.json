@@ -1,0 +1,18 @@
+{
+    "video_path": "Test footage.mp4",
+    "yolo_model_path": "best (2).pt",
+    "mediapipe_model_path": "pose_landmarker_full.task",
+    "output_dir": "outputs/layer1_layer2",
+    "sample_fps": 5,
+    "window_size_sec": 1.0,
+    "sustained_absence_sec": 3.0,
+    "yaml_names": {
+        "0": "Racket",
+        "1": "ball",
+        "2": "object",
+        "3": "overlap",
+        "4": "racket",
+        "5": "tennis ball",
+        "6": "tennis racket"
+    }
+}
